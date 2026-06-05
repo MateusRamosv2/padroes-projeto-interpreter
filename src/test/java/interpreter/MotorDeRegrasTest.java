@@ -24,4 +24,19 @@ class MotorDeRegrasTest {
 
 
 
+    @Test
+    void deveAprovarDescontoComRegraAlternativa() {
+
+        MotorDeRegras motor = new MotorDeRegras("VIP OU VALOR_MAIOR_QUE 1000");
+
+        Compra clienteComumGastoAlto = new Compra(false, 1500.0);
+        assertTrue(motor.interpretar(clienteComumGastoAlto));
+
+        Compra clienteVipGastoBaixo = new Compra(true, 50.0);
+        assertTrue(motor.interpretar(clienteVipGastoBaixo));
+    }
+
+
+
+
 }
