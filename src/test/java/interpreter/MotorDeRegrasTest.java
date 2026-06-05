@@ -14,4 +14,14 @@ class MotorDeRegrasTest {
         assertTrue(motor.interpretar(compraAprovada));
     }
 
+    @Test
+    void deveRecusarDescontoParaClienteComumMesmoComValorAlto() {
+        MotorDeRegras motor = new MotorDeRegras("VIP E VALOR_MAIOR_QUE 500");
+
+        Compra compraRecusada = new Compra(false, 600.0);
+        assertFalse(motor.interpretar(compraRecusada));
+    }
+
+
+
 }
