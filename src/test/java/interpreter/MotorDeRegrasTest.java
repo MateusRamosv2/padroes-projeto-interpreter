@@ -36,7 +36,14 @@ class MotorDeRegrasTest {
         assertTrue(motor.interpretar(clienteVipGastoBaixo));
     }
 
+    @Test
+    void deveLancarExcecaoAoDigitarRegraInvalida() {
+        Exception excecao = assertThrows(IllegalArgumentException.class, () -> {
+            new MotorDeRegras("VIP E CAMINHAO");
+        });
 
+        assertEquals("Regra inválida no lado direito do operador", excecao.getMessage());
+    }
 
 
 }
